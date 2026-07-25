@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.playwright-cli/
+work/
+*.user
+bin/
+obj/
+apps/desktop/src-tauri/resources/MemoryExpand.ElevatedHelper.exe
+apps/desktop/src-tauri/resources/*.pdb
+SOURCE-CONTENTS.txt

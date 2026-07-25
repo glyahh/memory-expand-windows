@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MemoryExpand",
+  "version": "0.1.0",
+  "identifier": "com.memoryexpand.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [{ "title": "内存扩容", "width": 1180, "height": 820, "minWidth": 900, "minHeight": 650 }],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": ["resources/MemoryExpand.ElevatedHelper.exe"],
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}
