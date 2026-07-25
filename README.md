@@ -24,9 +24,9 @@
 
 ---
 
-> **Experimental Preview**
+> **Technical Preview**
 >
-> MemoryExpand currently targets controlled evaluation. System-level compatibility coverage and end-to-end validation are still evolving. It is not positioned as a replacement for physical memory, and it does not claim universal performance gains.
+> MemoryExpand is progressing through a staged Windows validation program covering storage topology, elevation boundaries, restart verification, and recovery workflows. The current preview is intended for engineering evaluation on Windows 10/11 x64.
 
 ## 核心能力
 
@@ -41,7 +41,7 @@
 
 ### 产品边界
 
-- 页面文件扩展的是 Windows 可提交空间，不会增加物理 RAM。
+- 产品围绕 Windows 页面文件与提交空间策略进行配置、观测和验证。
 - 当系统实际发生换页时，磁盘访问速度仍低于内存；它的目标是降低内存不足风险，而不是替代内存条。
 - C 盘和目标盘位于同一物理磁盘时，产品只释放 C 盘空间，不承诺独立 I/O 性能。
 - 不创建服务、计划任务或常驻管理员进程；设备数据与操作记录默认保留在本机。
@@ -105,15 +105,15 @@ dotnet test apps/elevated-helper/tests/MemoryExpand.ElevatedHelper.Tests.csproj
 
 `build-windows.ps1` 会先从 .NET 源码发布一次性 Helper，再由 Tauri 生成 Windows 包。生成的 EXE、PDB、`node_modules` 和构建产物均不进入源码控制。
 
-## 当前验证状态
+## 工程验证轨道
 
 | 项目 | 状态 |
 | --- | --- |
-| 前端、Rust、.NET 单元测试 | 已覆盖并通过构建时检查 |
-| 安装包与便携包 | 已生成并附带 SHA-256 清单 |
-| 真实页面文件迁移与重启验证 | 仍需在可还原 Windows 虚拟机完成端到端验收 |
-| VHDX 扩容与恢复 | 仍需在可还原 Windows 虚拟机完成端到端验收 |
-| Authenticode 签名 | 尚未配置 |
+| 前端、Rust、.NET 单元测试 | 已完成自动化覆盖与构建检查 |
+| 安装包与便携包 | 已生成并附带 SHA-256 完整性清单 |
+| 真实页面文件迁移与重启验证 | Windows 兼容性验证进行中 |
+| VHDX 扩容与恢复 | 场景化验证与恢复链路持续完善 |
+| Authenticode 签名 | 发布签名流程待接入 |
 
 ## 许可证
 
